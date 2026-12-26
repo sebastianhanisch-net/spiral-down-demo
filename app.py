@@ -126,6 +126,17 @@ solange seine Annahme gleichmäßiger Ankünfte gilt. Kommen die nur teuer kaufe
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/spiral-down-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine Reederei verkauft die Plätze einer Abfahrt zu einem billigen und einem teuren Preis und hält für den teuren einige Plätze frei: das **Schutzniveau**. Wie viele, rechnet sie nach jeder Abfahrt aus ihren eigenen teuren Verkäufen neu aus. Ein Teil der Kunden würde teuer zahlen, kauft aber billig, solange es geht. Hält die Reederei weniger frei, kann sie deshalb weniger teure Verkäufe sehen und danach noch weniger freihalten. Diese Abwärtsbewegung heißt **Spiral-down**. Sie muss nicht bis null führen, und in manchen Aufgaben tritt sie nicht auf. Die Demo vergleicht Gegenmittel; jedes hat Voraussetzungen. Alle Daten sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/spiral-down-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Spirale", expanded=True):
     st.markdown(
         f"""
@@ -454,6 +465,30 @@ geprüft; keine echten Buchungsdaten.
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/spiral-down-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Kapazität einer Abfahrt, ein billiger und ein teurer Preis und die zufälligen Anfragen dreier Kundenarten. Gesucht ist das Schutzniveau mit dem höchsten erwarteten Erlös; untersucht wird, wohin eine Neubestimmung aus den eigenen Verkäufen stattdessen läuft.
+
+| Symbol | Bedeutung |
+|---|---|
+| $C$ | Zahl der Slots einer Abfahrt |
+| $f$ | teurer Preis; der billige Preis ist eins |
+| $y$, $y^{*}$ | Schutzniveau (für den teuren Preis freigehaltene Slots) und das beste feste Schutzniveau |
+| $N_L$, $N_F$, $N_H$ | Anfragen je Abfahrt der nur billig kaufenden, der flexiblen und der nur teuer kaufenden Kunden |
+| $B_y$, $S_y$ | billige und teure Verkäufe bei Schutzniveau $y$ |
+| $E(y)$ | erwarteter Erlös je Abfahrt bei Schutzniveau $y$; $\mathbb{E}$ mit Doppelstrich ist der Erwartungswert |
+| $F(y)$ | nächstes Schutzniveau der naiven Rechnung; nicht zu verwechseln mit $F$ ohne Argument, der Rate der flexiblen Kunden |
+| $\theta_k$, $\gamma_k$, $A$ | stetiger Wert des Nachführens, Schrittweite bei Abfahrt $k$ und Schrittkonstante |
+| $L$, $F$, $H$ | Raten der drei Kundenarten: erwartete Anfragen je Abfahrt; mit Dach geschätzt |
+| $T_o$, $T_c$ | Zeit mit offener billiger Klasse und Zeit danach, solange Platz war |
+| $b$, $s_o$, $s_c$ | billige Verkäufe sowie teure Verkäufe bei offener und bei geschlossener billiger Klasse |
+| $\mu$, $\sigma$, $c$ | Mittel und Streuung der angenommenen Normalverteilung; teure Verkäufe einer ausgebuchten Abfahrt (kleines $c$, nicht die Kapazität $C$) |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/spiral-down-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(r"**Gegeben:** Kapazität $C$, Preise $1$ und $f>1$, Anfragen $N_L, N_F, N_H$ je Abfahrt (unabhängig Poisson), Reihenfolge nach Ankunftszeit in $[0,1]$. **Gewählt:** Schutzniveau $y\in\{0,\dots,C\}$.")
     st.markdown(r"**Verkauf:** Billig ist offen, solange weniger als $C-y$ billige Slots verkauft sind und ein Slot frei ist. Solange offen, kaufen L und F billig; sonst kauft F teuer; H kauft immer teuer, solange Platz ist. $B_y$ und $S_y$ sind die billigen und teuren Verkäufe.")
     st.latex(r"E(y)=\mathbb{E}\big[B_y+f\,S_y\big],\qquad y^{*}=\arg\max_y E(y)")
