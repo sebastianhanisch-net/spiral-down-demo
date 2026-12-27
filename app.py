@@ -455,7 +455,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 **Annahmen:** eine Abfahrt, {C.CAPACITY} Slots (die eingefrorenen Zufallsaufgaben nutzen 30 oder 50), zwei Preise, drei Kundenarten mit Poisson-Zahlen, flexible Kunden weichen vollständig aus, keine Stornos.
 
 **Grenzen:** Alle Zahlen sind simuliert (der erwartete Erlös je y exakt, der Lernweg zufällig) und gelten für die genannten Zellen. Die Zufallsaufgaben sind selbst gezogen, keine Stichprobe echter Strecken.
-Die Update-Regel der Originalarbeit von Cooper u. a. ist nicht nachgebaut. Das EM rechnet mit einer Normalverteilung und wenigen Schritten je Abfahrt. Das Wahlmodell kennt die richtige Modellstruktur
+Das Nachführen ist im Kern die Regel von van Ryzin und McGill, deren Verhalten bei abhängiger Nachfrage Cooper u. a. in Abschnitt 5.3 untersuchen, hier mit drei Abweichungen: Gleichstand zählt als erreicht, gerundet wird per Los, begrenzt auf 0 bis C. Deren Modell ist ein anderes: Dort schließt der billige Tarif, sobald insgesamt C − y Plätze verkauft sind, hier zählen nur die billigen Verkäufe. Das EM rechnet mit einer Normalverteilung und wenigen Schritten je Abfahrt. Das Wahlmodell kennt die richtige Modellstruktur
 (drei Kundenarten, vollständiges Ausweichen); seine Fehlschätzung bei falscher Struktur ist nur für das Zeitprofil gemessen.
 
 **Bekannte Probleme und Unsicherheiten:** Die Probierregel des Wahlmodells wurde auf getrennten Aufgaben aus wenigen Kandidaten gewählt; die gewählte liegt am Rand der Reihe. Eine Nachmessung mit längerem Probieren auf denselben Abstimm-Aufgaben
@@ -504,9 +504,9 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(r"**EM:** $X\sim N(\mu,\sigma^2)$, zensiert bei $c$ heißt $X>c-0{,}5$. E-Schritt: $a=(c-0{,}5-\mu)/\sigma$, $\lambda=\varphi(a)/(1-\Phi(a))$, $\mathbb{E}[X\mid X>c-0{,}5]=\mu+\sigma\lambda$, $\operatorname{Var}=\sigma^2(1+a\lambda-\lambda^2)$; M-Schritt: Mittel und Streuung aus allen Werten.")
     st.markdown(
         """
-**Literatur:** Cooper, Homem-de-Mello und Kleywegt, „Models of the spiral-down effect in revenue management“, Operations Research 54(5), 2006 (nur Zusammenfassung gelesen; eine Kurzfassung, TRISTAN V 2004, gelesen) beschreiben den Effekt:
+**Literatur:** Cooper, Homem-de-Mello und Kleywegt, „Models of the spiral-down effect in revenue management“, Operations Research 54(5), 968–987, 2006 (gelesen: Einleitung und Teile der Abschnitte 2 und 5 der freien Autorenfassung) beschreiben den Effekt:
 Wird die Nachfrage der teuren Klasse aus früheren Beobachtungen neu geschätzt, obwohl das Verhalten der Kunden von der Steuerung abhängt, können Schutzniveau, teure Verkäufe und Erlös fortlaufend sinken. Talluri und van Ryzin,
-Management Science 50(1), 2004 (Arbeitsfassung gelesen): Steuerung unter allgemeinen Wahlmodellen. Littlewood 1972 (Original nicht gelesen). Der Effekt ist bekannt; diese Seite stellt ihn mit eigenen Zahlen nach.
+Management Science 50(1), 2004 (Arbeitsfassung gelesen): Steuerung unter allgemeinen Wahlmodellen. Littlewood 1972 und van Ryzin und McGill 2000 sind nach Cooper u. a. zitiert. Der Effekt ist bekannt; diese Seite stellt ihn mit eigenen Zahlen nach.
 """
     )
 

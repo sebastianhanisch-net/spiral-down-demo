@@ -234,7 +234,9 @@ besten liegt, ist eine Eigenschaft dieser Aufgabe. Auf den 40 Aufgaben verlor es
 * Alle Zahlen sind simuliert und gelten für die genannten Aufgaben; die Zufallsaufgaben sind selbst gezogen, keine Stichprobe echter Strecken.
 * Zwei Preise, vollständiges Ausweichen der Flexiblen, stabile Nachfrage, kein Warten, keine Konkurrenz. Nicht gemessen: mehr Klassen, teilweises Ausweichen, Trend, gleitendes Fenster.
 * Das Wahlmodell kennt die richtige Modellstruktur; Fehler der Struktur sind nur über das Zeitprofil gemessen.
-* Die Update-Regel der Originalarbeit (Cooper u. a. 2006) ist nicht nachgebaut.
+* Das Nachführen ist im Kern die Regel von van Ryzin und McGill, deren Verhalten bei abhängiger Nachfrage Cooper u. a. (2006) in Abschnitt 5.3 untersuchen, mit drei Abweichungen von der
+  dort angegebenen Form: teure Verkäufe ≥ y statt >, ganze Slots per Los, Begrenzung auf 0 bis C. Deren Modell ist ein anderes: Dort ist der billige Tarif offen, bis insgesamt C − y Plätze
+  verkauft sind; hier zählen nur die billigen Verkäufe. Die Sätze von Cooper u. a. sind hier nicht nachgeprüft.
 * Die Probierregel und die Schrittweite wurden aus wenigen Kandidaten gewählt.
 
 ## Befunde und Korrekturen
@@ -256,7 +258,7 @@ Sechs naheliegende Erwartungen, die die Messung nicht oder nur eingeschränkt st
 
 ## Verifikation
 
-Zahl der Tests: 251. Ebenen: kleine Einheiten mit Mini-Instanzen (die Handbeispiele), Orakel gegen die Definition (Aufzählung aller Typfolgen, Simulation einzelner
+Zahl der Tests: 252. Ebenen: kleine Einheiten mit Mini-Instanzen (die Handbeispiele), Orakel gegen die Definition (Aufzählung aller Typfolgen, Simulation einzelner
 Anfragen in reinem Python, zweiter Rechenweg für den Erlös, Raten-Schätzer gegen die wahren Raten), Eigenschaften (pfadweise Monotonie, Drift des Nachführens), Randfälle, Verdikte,
 Presets, AppTest, Kopien der Originale und die Zahlen dieser README. Alle eingefrorenen Teile prüft zusätzlich `python tools/spd_make_tables.py --check` (je nach Rechner
 einige zehn Minuten, nicht Teil der Testsuite).
@@ -285,11 +287,11 @@ einige zehn Minuten, nicht Teil der Testsuite).
 
 ## Literatur
 
-* Cooper, Homem-de-Mello und Kleywegt 2006, „Models of the spiral-down effect in revenue management“, Operations Research 54(5), 968–987 (nur die Zusammenfassung gelesen);
-  Kurzfassung desselben Gegenstands, TRISTAN V 2004 (gelesen). Spiral-down ist dort keine zwangsläufige Folge von Littlewood, sondern einer Fehlspezifikation, die sich über die
-  Schätzschleife verstärkt.
+* Cooper, Homem-de-Mello und Kleywegt 2006, „Models of the spiral-down effect in revenue management“, Operations Research 54(5), 968–987 (gelesen: Einleitung und Teile der
+  Abschnitte 2 und 5 der [freien Autorenfassung](https://sites.gatech.edu/anton-kleywegt/files/2020/09/spiral.pdf)). Spiral-down ist dort keine zwangsläufige Folge von Littlewood,
+  sondern einer Fehlspezifikation, die sich über die Schätzschleife verstärkt.
 * Talluri und van Ryzin 2004, „Revenue management under a general discrete choice model of consumer behavior“, Management Science 50(1), 15–33 (Arbeitsfassung gelesen).
-* Littlewood 1972 (AGIFORS), Nachdruck J. Revenue and Pricing Management 4 (2005); Original nicht gelesen.
+* Littlewood 1972 (AGIFORS) sowie van Ryzin und McGill 2000 (Management Science 46) sind nach Cooper u. a. zitiert.
 
 ## Lokal ausführen
 
